@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+
+    <!-- App Layout -->
+    <div id="app-layout">
+
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Header -->
+            <header>
+                <div class="header-left">
+                    <div class="sidebar-logo" style="display: flex; align-items: center; gap: 0.75rem; color: var(--primary);">
+                        <i data-lucide="layout-dashboard" class="logo-icon"></i>
+                        <h2 style="font-size: 1.25rem; font-weight: 700;">SaaS Dashboard</h2>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="search-box header-search">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <button class="icon-btn"><i data-lucide="bell"></i></button>
+                    <div class="user-profile">
+                        <div class="avatar">M</div>
+                        <span class="user-name">Mayank</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content Wrappers -->
+            <div class="page-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="page-section active">
+                    <!-- KPIs -->
+                    <div class="kpi-grid">
+                        <div class="card kpi-card">
+                            <div class="kpi-header">
+                                <h3>Total Users</h3>
+                                <div class="icon-wrapper icon-primary"><i data-lucide="users"></i></div>
+                            </div>
+                            <div class="kpi-value">12,540</div>
+                            <div class="kpi-change positive"><i data-lucide="arrow-up-right"></i> +12.5%</div>
+                        </div>
+                        <div class="card kpi-card">
+                            <div class="kpi-header">
+                                <h3>Revenue</h3>
+                                <div class="icon-wrapper icon-success"><i data-lucide="dollar-sign"></i></div>
+                            </div>
+                            <div class="kpi-value">₹85,240</div>
+                            <div class="kpi-change positive"><i data-lucide="arrow-up-right"></i> +8.2%</div>
+                        </div>
+                        <div class="card kpi-card">
+                            <div class="kpi-header">
+                                <h3>Orders</h3>
+                                <div class="icon-wrapper icon-warning"><i data-lucide="shopping-cart"></i></div>
+                            </div>
+                            <div class="kpi-value">1,245</div>
+                            <div class="kpi-change positive"><i data-lucide="arrow-up-right"></i> +15.4%</div>
+                        </div>
+                        <div class="card kpi-card">
+                            <div class="kpi-header">
+                                <h3>Conversion Rate</h3>
+                                <div class="icon-wrapper icon-info"><i data-lucide="percent"></i></div>
+                            </div>
+                            <div class="kpi-value">6.8%</div>
+                            <div class="kpi-change positive"><i data-lucide="arrow-up-right"></i> +2.1%</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <div class="card chart-container main-chart full-width">
+                            <h3>Revenue Overview</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Widgets Grid -->
+                    <div class="widgets-grid">
+                        <div class="card">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list" id="activity-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <div class="card table-container">
+                            <h3>Recent Transactions</h3>
+                            <div class="table-responsive">
+                                <table id="transactions-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transactions-table-body">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
